@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroSains Tahun 4: Sistem Pernafasan Manusia (Inovasi Web 2.0)</title>
+    <!-- Muat Turun Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat Turun Fon Mesra Kanak-kanak & Moden (Fredoka & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef9c3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animasi Awan Latar Belakang */
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(15px) translateY(-6px); }
+        }
+        .cloud-anim {
+            animation: floatCloud 6s ease-in-out infinite;
+        }
+
+        /* Animasi Peparu Mengembang & Mengempis */
+        .lung-shape {
+            transform-origin: center center;
+            transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1), fill 1.2s ease;
+        }
+        .lung-inhale {
+            transform: scale(1.14);
+        }
+        .lung-exhale {
+            transform: scale(0.92);
+        }
+
+        /* Animasi Diafragma (Mendatar semasa tarik nafas, melengkung ke atas semasa hembus nafas) */
+        .diaphragm-shape {
+            transition: d 1.6s cubic-bezier(0.4, 0, 0.2, 1), transform 1.6s ease;
+        }
+
+        /* Animasi Sangkar Rusuk */
+        .rib-cage {
+            transform-origin: center center;
+            transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .rib-inhale {
+            transform: scale(1.09) translateY(-4px);
+        }
+        .rib-exhale {
+            transform: scale(0.96) translateY(3px);
+        }
+
+        /* Animasi Aliran Zarah Oksigen (Masuk) */
+        @keyframes flowIn {
+            0% { offset-distance: 0%; opacity: 0; transform: scale(0.5); }
+            15% { opacity: 1; transform: scale(1); }
+            85% { opacity: 1; transform: scale(1); }
+            100% { offset-distance: 100%; opacity: 0; transform: scale(0.6); }
+        }
+
+        /* Animasi Aliran Zarah Karbon Dioksida (Keluar) */
+        @keyframes flowOut {
+            0% { offset-distance: 100%; opacity: 0; transform: scale(0.6); }
+            15% { opacity: 1; transform: scale(1); }
+            85% { opacity: 1; transform: scale(1); }
+            100% { offset-distance: 0%; opacity: 0; transform: scale(0.5); }
+        }
+
+        .particle-in {
+            offset-rotate: 0deg;
+            animation: flowIn 2.2s linear infinite;
+        }
+        .particle-out {
+            offset-rotate: 0deg;
+            animation: flowOut 2.2s linear infinite;
+        }
+
+        /* Kesan Denyutan Hotspot Organ */
+        @keyframes pulseRing {
+            0% { transform: scale(0.9); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(0.9); opacity: 0; }
+        }
+        .hotspot-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulseRing 2s infinite;
+        }
+
+        /* Kad Kaca Moden (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 25px -5px rgba(14, 116, 144, 0.12);
+        }
+
+        /* Butang 3D Mesra Kanak-kanak */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        /* Animasi Masuk Tab */
+        .tab-view {
+            animation: fadeSlideUp 0.35s ease-out;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-200">
+
+    <!-- Pengepala Utama (Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-sky-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Tajuk Inovasi -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white text-2xl shadow-md">
+                    🫁
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold text-sky-900 tracking-tight">AeroSains Tahun 4</h1>
+                        <span class="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-full border border-amber-300">KSSR Sains • SK 2.1</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">Inovasi Web 2.0: Sistem Pernafasan Manusia</p>
+                </div>
+            </div>
+
+            <!-- Bar Status Gamifikasi & Kawalan Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mata Bintang Murid -->
+                <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-2xl shadow-inner">
+                    <span class="text-lg">⭐</span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-800"><span id="star-count">0</span> Bintang</span>
+                </div>
+
+                <!-- Butang Kesan Bunyi -->
+                <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 transition" title="Hidupkan/Matikan Kesan Bunyi">
+                    <span id="sound-icon" class="text-lg">🔊</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Utama (Segmen Pembelajaran mengikut Prinsip Segmenting Mayer) -->
+        <nav class="bg-sky-50/80 border-t border-sky-100 px-2 py-2 overflow-x-auto">
+            <div class="max-w-6xl mx-auto flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 min-w-max">
+                <button onclick="switchTab('penerokaan')" id="tab-penerokaan" class="nav-btn active-nav px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-sky-600 text-white shadow-sm transition">
+                    <span>🔍</span> 1. Teroka Organ & Laluan Udara
+                </button>
+                <button onclick="switchTab('simulasi')" id="tab-simulasi" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-white text-slate-700 hover:bg-sky-100 border border-slate-200 transition">
+                    <span>🏃‍♂️</span> 2. Makmal Kadar Pernafasan
+                </button>
+                <button onclick="switchTab('kesihatan')" id="tab-kesihatan" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-white text-slate-700 hover:bg-sky-100 border border-slate-200 transition">
+                    <span>🌿</span> 3. Penjagaan Peparu & Dinding Idea
+                </button>
+                <button onclick="switchTab('kuiz')" id="tab-kuiz" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-white text-slate-700 hover:bg-sky-100 border border-slate-200 transition">
+                    <span>🎯</span> 4. Cabaran Minda (PBD)
+                </button>
+                <button onclick="switchTab('rph')" id="tab-rph" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition">
+                    <span>📘</span> 5. Sudut Guru & RPH (Tugasan 2)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- MODUL 1: TEROKA ORGAN & LALUAN UDARA (SP 2.1.1, 2.1.2, 2.1.3, 2.1.4)  -->
+        <!-- ===================================================================== -->
+        <section id="view-penerokaan" class="tab-view space-y-6">
+            <!-- Kad Objektif Pembelajaran (Signaling Principle - Mayer) -->
+            <div class="glass-card rounded-3xl p-4 sm:p-5 border-l-8 border-l-sky-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold mb-1">Standard Pembelajaran 2.1.1 – 2.1.4</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Bagaimanakah Manusia Bernafas?</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        Klik pada <strong>organ yang berkelip</strong> untuk mengenali fungsinya, dan tekan butang <strong>Tarik Nafas / Hembus Nafas</strong> untuk melihat laluan udara serta pergerakan dada!
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 bg-teal-50 px-3.5 py-2 rounded-2xl border border-teal-200 shrink-0">
+                    <span class="text-xl">💡</span>
+                    <span class="text-xs font-semibold text-teal-800">Tip: Klik setiap organ untuk<br>mengumpul bintang!</span>
+                </div>
+            </div>
+
+            <!-- Grid Interaktif Utama: Grafik SVG (Kiri) + Panel Kawalan & Info (Kanan) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Kolum Kiri: Grafik Anatomi Vektor SVG Interaktif -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+                    <!-- Penunjuk Status Semasa -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div id="breath-status-badge" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span id="breath-status-text">Mod: Menarik Nafas (Udara Masuk)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <span class="flex items-center gap-1 text-sky-700"><span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span> Oksigen (O₂)</span>
+                            <span class="flex items-center gap-1 text-orange-600"><span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span> Karbon Dioksida (CO₂)</span>
+                        </div>
+                    </div>
+
+                    <!-- Kanvas SVG Sistem Pernafasan Manusia -->
+                    <div class="w-full bg-gradient-to-b from-sky-50 via-white to-teal-50 rounded-2xl border border-sky-100 p-2 flex justify-center items-center">
+                        <svg id="respiratory-svg" viewBox="0 0 420 470" class="w-full max-w-md h-auto select-none">
+                            <defs>
+                                <!-- Gradien Peparu -->
+                                <linearGradient id="lungGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fda4af"/>
+                                    <stop offset="50%" stop-color="#fb7185"/>
+                                    <stop offset="100%" stop-color="#e11d48"/>
+                                </linearGradient>
+                                <!-- Gradien Trakea -->
+                                <linearGradient id="tracheaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#bae6fd"/>
+                                    <stop offset="50%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </linearGradient>
+                                <!-- Laluan Udara Peparu Kiri -->
+                                <path id="airway-left" d="M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265" fill="none"/>
+                                <!-- Laluan Udara Peparu Kanan -->
+                                <path id="airway-right" d="M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265" fill="none"/>
+                            </defs>
+
+                            <!-- Siluet Kepala & Badan Atas Murid -->
+                            <path d="M 145 55 C 145 20, 255 20, 260 65 L 272 88 C 276 94, 270 100, 260 102 L 258 118 C 258 126, 245 130, 238 130 L 238 152 C 305 162, 345 205, 350 280 L 355 430 L 65 430 L 70 280 C 75 205, 115 162, 182 152 L 182 125 C 160 120, 145 95, 145 55 Z" 
+                                  fill="#ffedd5" stroke="#fdba74" stroke-width="3"/>
+
+                            <!-- Rambut Kartun Comel -->
+                            <path d="M 142 68 C 135 28, 185 10, 235 18 C 262 22, 272 45, 262 56 C 245 42, 210 40, 182 48 C 165 53, 155 68, 142 68 Z" fill="#334155"/>
+                            <!-- Mata & Senyuman -->
+                            <circle cx="235" cy="66" r="4" fill="#1e293b"/>
+                            <path d="M 238 112 Q 248 116 254 110" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Rongga Hidung (Organ 1) -->
+                            <g id="organ-hidung" class="cursor-pointer" onclick="selectOrgan('hidung')">
+                                <path d="M 263 92 Q 232 90 212 105 Q 204 115 204 135 L 216 135 Q 216 115 232 105 Q 248 100 262 98 Z" fill="#f43f5e" opacity="0.85"/>
+                                <circle cx="255" cy="95" r="14" fill="#38bdf8" opacity="0.25" class="hotspot-ring"/>
+                                <circle cx="255" cy="95" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                            </g>
+
+                            <!-- Trakea & Bronkus (Organ 2) -->
+                            <g id="organ-trakea" class="cursor-pointer" onclick="selectOrgan('trakea')">
+                                <!-- Salur Trakea Utama -->
+                                <rect x="202" y="132" width="16" height="85" rx="6" fill="url(#tracheaGrad)" stroke="#0369a1" stroke-width="2"/>
+                                <!-- Gegelang Rawan Trakea -->
+                                <line x1="204" y1="145" x2="216" y2="145" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="204" y1="158" x2="216" y2="158" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="204" y1="171" x2="216" y2="171" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="204" y1="184" x2="216" y2="184" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="204" y1="197" x2="216" y2="197" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Cabang Bronkus Kiri & Kanan -->
+                                <path d="M 206 212 Q 190 228 172 245" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+                                <path d="M 214 212 Q 230 228 248 245" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+                                <!-- Hotspot Trakea -->
+                                <circle cx="210" cy="175" r="15" fill="#0ea5e9" opacity="0.3" class="hotspot-ring"/>
+                                <circle cx="210" cy="175" r="6" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+                            </g>
+
+                            <!-- Peparu Kiri & Kanan (Organ 3) -->
+                            <g id="organ-peparu" class="cursor-pointer" onclick="selectOrgan('peparu')">
+                                <!-- Peparu Kanan (Sebelah kiri paparan) -->
+                                <path id="lung-left" class="lung-shape lung-inhale" 
+                                      d="M 195 205 C 155 200, 118 245, 112 315 C 109 348, 128 362, 165 355 C 188 350, 198 338, 198 310 Z" 
+                                      fill="url(#lungGrad)" stroke="#be123c" stroke-width="3"/>
+                                <!-- Peparu Kiri (Sebelah kanan paparan) -->
+                                <path id="lung-right" class="lung-shape lung-inhale" 
+                                      d="M 225 205 C 265 200, 302 245, 308 315 C 311 348, 292 362, 255 355 C 232 350, 222 338, 222 310 Z" 
+                                      fill="url(#lungGrad)" stroke="#be123c" stroke-width="3"/>
+                                
+                                <!-- Alveolus / Cabang Halus dalam Peparu -->
+                                <path d="M 175 245 L 152 268 M 165 255 L 145 295 M 160 280 L 178 315" stroke="#ffe4e6" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                                <path d="M 245 245 L 268 268 M 255 255 L 275 295 M 260 280 L 242 315" stroke="#ffe4e6" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+                                <!-- Hotspot Peparu -->
+                                <circle cx="155" cy="285" r="16" fill="#ffffff" opacity="0.4" class="hotspot-ring"/>
+                                <circle cx="155" cy="285" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+                            </g>
+
+                            <!-- Sangkar Rusuk (Bergerak naik/turun) -->
+                            <g id="rib-cage-group" class="rib-cage rib-inhale pointer-events-none" opacity="0.45">
+                                <path d="M 130 230 Q 165 220 192 232" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 120 260 Q 160 248 192 262" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 115 290 Q 158 278 192 292" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 118 320 Q 158 308 190 322" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+                                <path d="M 290 230 Q 255 220 228 232" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 300 260 Q 260 248 228 262" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 305 290 Q 262 278 228 292" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 302 320 Q 262 308 230 322" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Otot Diafragma di Bawah Peparu -->
+                            <path id="diaphragm-path" class="diaphragm-shape" d="M 112 372 Q 210 385 308 372" fill="none" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+                            <text x="210" y="405" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">Diafragma</text>
+
+                            <!-- Zarah Aliran Udara (Animasi Dinamik) -->
+                            <g id="particles-container">
+                                <!-- Zarah Oksigen (Masuk) -->
+                                <circle r="5.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265'); animation-delay: 0s;"/>
+                                <circle r="5.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265'); animation-delay: 0.55s;"/>
+                                <circle r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265'); animation-delay: 1.1s;"/>
+                                <circle r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265'); animation-delay: 1.65s;"/>
+                            </g>
+
+                            <!-- Label Organ Terus pada Rajah (Prinsip Spatial Contiguity - Mayer) -->
+                            <g class="pointer-events-none">
+                                <!-- Label Hidung -->
+                                <rect x="285" y="78" width="76" height="24" rx="8" fill="#0284c7"/>
+                                <text x="323" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">1. Hidung</text>
+                                <line x1="263" y1="93" x2="285" y2="90" stroke="#0284c7" stroke-width="2"/>
+
+                                <!-- Label Trakea -->
+                                <rect x="285" y="160" width="76" height="24" rx="8" fill="#0369a1"/>
+                                <text x="323" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">2. Trakea</text>
+                                <line x1="218" y1="175" x2="285" y2="172" stroke="#0369a1" stroke-width="2"/>
+
+                                <!-- Label Peparu -->
+                                <rect x="22" y="272" width="76" height="24" rx="8" fill="#e11d48"/>
+                                <text x="60" y="288" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">3. Peparu</text>
+                                <line x1="98" y1="284" x2="120" y2="284" stroke="#e11d48" stroke-width="2"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Butang Kawalan Interaktif: Tarik Nafas vs Hembus Nafas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4">
+                        <button onclick="setBreathingMode('inhale')" id="btn-inhale" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 ring-4 ring-emerald-200">
+                            <span>🌬️</span> Tarik Nafas
+                        </button>
+                        <button onclick="setBreathingMode('exhale')" id="btn-exhale" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <span>💨</span> Hembus Nafas
+                        </button>
+                        <button onclick="setBreathingMode('auto')" id="btn-auto" class="col-span-2 sm:col-span-1 btn-3d bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <span>🔄</span> Auto Bernafas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolum Kanan: Kad Penerangan Organ & Perbandingan Gas (SP 2.1.2 & 2.1.3) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Kad Maklumat Organ Dipilih -->
+                    <div class="glass-card rounded-3xl p-5 border-t-4 border-t-sky-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Maklumat Organ Pernafasan</span>
+                            <div class="flex gap-1">
+                                <button onclick="selectOrgan('hidung')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200">Hidung</button>
+                                <button onclick="selectOrgan('trakea')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200">Trakea</button>
+                                <button onclick="selectOrgan('peparu')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200">Peparu</button>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 mt-3">
+                            <div id="organ-icon" class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-3xl shrink-0">👃</div>
+                            <div>
+                                <h3 id="organ-title" class="text-lg font-bold text-slate-800">1. Hidung</h3>
+                                <p id="organ-desc" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Pintu masuk utama udara ke dalam badan. Bulu halus dan lendir di dalam hidung berfungsi menapis habuk serta kotoran daripada udara yang disedut.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kad Perbandingan Laluan Udara & Pergerakan Dada (SP 2.1.2 & 2.1.4) -->
+                    <div class="glass-card rounded-3xl p-5 bg-gradient-to-br from-white to-sky-50">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2 mb-3">
+                            <span>📊</span> Pemerhatian Proses Pernafasan
+                        </h3>
+                        
+                        <div id="process-card" class="space-y-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                <p class="font-bold text-emerald-900">➡️ Laluan Udara:</p>
+                                <p id="airway-text" class="text-emerald-800 font-semibold mt-0.5">Hidung ➡️ Trakea ➡️ Peparu</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+                                <p class="font-bold text-sky-900">🫁 Pergerakan Dada:</p>
+                                <p id="chest-text" class="text-sky-800 mt-0.5">Dada <strong>naik dan mengembang</strong> apabila udara memenuhi peparu.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                                <p class="font-bold text-amber-900">🧪 Kandungan Gas (SP 2.1.3):</p>
+                                <p id="gas-text" class="text-amber-800 mt-0.5">Udara disedut masuk mengandungi <strong>lebih banyak oksigen</strong> berbanding udara dihembus keluar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jadual Ringkas Perbandingan Gas (Oksigen vs Karbon Dioksida) -->
+                    <div class="glass-card rounded-3xl p-4">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">Perbandingan Kandungan Gas</h4>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+                                <p class="font-bold text-sky-800">🌬️ Udara Disedut Masuk</p>
+                                <ul class="mt-1.5 space-y-1 text-slate-700">
+                                    <li>✅ <strong>Lebih</strong> gas oksigen</li>
+                                    <li>🔻 <strong>Kurang</strong> gas karbon dioksida</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200">
+                                <p class="font-bold text-orange-800">💨 Udara Dihembus Keluar</p>
+                                <ul class="mt-1.5 space-y-1 text-slate-700">
+                                    <li>🔻 <strong>Kurang</strong> gas oksigen</li>
+                                    <li>✅ <strong>Lebih</strong> gas karbon dioksida</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODUL 2: MAKMAL KADAR PERNAFASAN MENGIKUT AKTIVITI (SP 2.1.5)         -->
+        <!-- ===================================================================== -->
+        <section id="view-simulasi" class="tab-view hidden space-y-6">
+            <div class="glass-card rounded-3xl p-5 border-l-8 border-l-amber-500">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-1">Standard Pembelajaran 2.1.5</span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">Makmal Maya: Kadar Pernafasan & Jenis Aktiviti</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    Pilih satu jenis aktiviti fizikal di bawah dan perhatikan bagaimana <strong>kadar pernafasan</strong> (bilangan pergerakan dada naik dan turun dalam 1 minit) berubah!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Pilihan Aktiviti -->
+                <div class="lg:col-span-5 space-y-3">
+                    <button onclick="setActivity('membaca')" id="act-membaca" class="act-btn w-full glass-card p-4 rounded-2xl text-left flex items-center gap-4 border-2 border-sky-500 bg-sky-50/70 transition">
+                        <span class="text-4xl">📖</span>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base">Aktiviti 1: Membaca Buku</h3>
+                            <p class="text-xs text-slate-500">Aktiviti ringan • Badan dalam keadaan rehat</p>
+                        </div>
+                    </button>
+
+                    <button onclick="setActivity('berjalan')" id="act-berjalan" class="act-btn w-full glass-card p-4 rounded-2xl text-left flex items-center gap-4 border-2 border-transparent hover:border-amber-300 transition">
+                        <span class="text-4xl">🚶‍♂️</span>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base">Aktiviti 2: Berjalan Laju</h3>
+                            <p class="text-xs text-slate-500">Aktiviti sederhana • Badan mula aktif</p>
+                        </div>
+                    </button>
+
+                    <button onclick="setActivity('berlari')" id="act-berlari" class="act-btn w-full glass-card p-4 rounded-2xl text-left flex items-center gap-4 border-2 border-transparent hover:border-rose-300 transition">
+                        <span class="text-4xl">🏃‍♂️</span>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base">Aktiviti 3: Berlari Pecut</h3>
+                            <p class="text-xs text-slate-500">Aktiviti cergas • Badan perlukan banyak tenaga</p>
+                        </div>
+                    </button>
+
+                    <!-- Pemasa Penyiasatan 10 Saat -->
+                    <div class="glass-card p-4 rounded-2xl bg-slate-800 text-white">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-sky-300 font-semibold">Penyiasatan Pantas (10 Saat)</p>
+                                <p class="text-sm font-bold mt-0.5">Uji Kiraan Pergerakan Dada</p>
+                            </div>
+                            <button onclick="startBreathingTimer()" id="btn-timer" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs">
+                                ⏱️ Mula 10s
+                            </button>
+                        </div>
+                        <div id="timer-result" class="mt-2.5 text-xs text-slate-300 hidden">
+                            Baki masa: <strong id="timer-sec" class="text-amber-400 text-sm">10</strong> saat | Bilangan nafas dikira: <strong id="timer-breaths" class="text-emerald-400 text-sm">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paparan Animasi Simulasi & Graf -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <span id="sim-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Kadar Pernafasan: Rendah</span>
+                            <h3 id="sim-title" class="text-lg font-bold text-slate-800 mt-1">Membaca Buku (Keadaan Rehat)</h3>
+                        </div>
+                        <div class="text-right bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200">
+                            <p class="text-xs text-slate-500">Anggaran Kadar</p>
+                            <p class="text-xl font-display font-bold text-sky-600"><span id="sim-bpm">18</span> <span class="text-xs font-normal text-slate-600">nafas/minit</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Animasi Visual Dada & Peparu Berdenyut -->
+                    <div class="flex flex-col sm:flex-row items-center justify-around gap-4 bg-gradient-to-r from-sky-50 to-teal-50 p-5 rounded-2xl border border-sky-100">
+                        <div class="text-center">
+                            <div id="sim-emoji" class="text-6xl mb-2 transition-transform">📖</div>
+                            <p class="text-xs font-bold text-slate-600">Aktiviti Semasa</p>
+                        </div>
+                        <div class="text-center">
+                            <div id="sim-lung-anim" class="text-6xl mb-2 inline-block">🫁</div>
+                            <p class="text-xs font-bold text-rose-600">Pergerakan Dada</p>
+                        </div>
+                        <div class="max-w-xs text-xs sm:text-sm text-slate-700 bg-white/80 p-3.5 rounded-2xl border border-slate-200">
+                            <p class="font-bold text-slate-800 mb-1">💡 Inferens Saintifik:</p>
+                            <p id="sim-inference">Semasa membaca buku, badan kurang aktif dan memerlukan sedikit gas oksigen. Oleh itu, kadar pernafasan adalah rendah.</p>
+                        </div>
+                    </div>
+
+                    <!-- Carta Palang Perbandingan (D3-style Visual Bar) -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Carta Perbandingan Kadar Pernafasan</h4>
+                        <div class="space-y-2.5 text-xs">
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>📖 Membaca Buku</span>
+                                    <span>18 pergerakan dada / minit</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                    <div class="bg-sky-500 h-3 rounded-full" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>🚶‍♂️ Berjalan Laju</span>
+                                    <span>30 pergerakan dada / minit</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                    <div class="bg-amber-500 h-3 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>🏃‍♂️ Berlari Pecut</span>
+                                    <span>48 pergerakan dada / minit</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                    <div class="bg-rose-500 h-3 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kesimpulan / Pengitlakan (SP 2.1.5) -->
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5">
+                        <span class="text-xl">🧠</span>
+                        <div class="text-xs text-emerald-900">
+                            <strong>Kesimpulan (Pengitlakan):</strong> Semakin <strong>cergas</strong> jenis aktiviti yang dilakukan, semakin <strong>tinggi</strong> kadar pernafasan kerana badan memerlukan lebih banyak gas oksigen untuk menghasilkan tenaga!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODUL 3: PENJAGAAN KESIHATAN PEPARU & SITUASI HARIAN (SP 2.1.6 / TP 6)  -->
+        <!-- ===================================================================== -->
+        <section id="view-kesihatan" class="tab-view hidden space-y-6">
+            <div class="glass-card rounded-3xl p-5 border-l-8 border-l-emerald-500">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">Standard Pembelajaran 2.1.6 • KBAT & Nilai Murni</span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">Situasi Kesan Baik & Buruk kepada Pernafasan Manusia</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    Kenal pasti sama ada situasi di bawah memberi <strong>Kesan Baik</strong> atau <strong>Kesan Buruk</strong> kepada kesihatan peparu kita.
+                </p>
+            </div>
+
+            <!-- Grid Kad Situasi Interaktif (DSKP Catatan m/s 47) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="situations-grid">
+                <!-- Dijana secara dinamik oleh JS -->
+            </div>
+
+            <!-- Ruang Kolaborasi Web 2.0: Dinding Idea Murid (Padlet-style) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-2 border-teal-200 bg-gradient-to-br from-white to-teal-50/60">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-600 text-white">Ciri Web 2.0 • Kolaborasi Kelas</span>
+                        <h3 class="text-lg font-bold text-slate-800 mt-1">💬 Dinding Idea: Bagaimanakah Cara Menjaga Kesihatan Peparu?</h3>
+                    </div>
+                    <span class="text-xs text-slate-500">Kongsikan cadangan kreatif kamu di sini!</span>
+                </div>
+
+                <!-- Borang Hantar Idea -->
+                <form onsubmit="postStudentIdea(event)" class="flex flex-col sm:flex-row gap-2.5 mb-5">
+                    <input type="text" id="student-name" placeholder="Nama kamu (cth: Aiman 4 Bestari)" required
+                           class="sm:w-1/3 px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                    <input type="text" id="student-idea" placeholder="Tulis cadangan penjagaan peparu kamu..." required
+                           class="sm:w-2/3 px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                    <button type="submit" class="btn-3d bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shrink-0">
+                        📌 Tampal Idea
+                    </button>
+                </form>
+
+                <!-- Senarai Nota Lekat (Sticky Notes) Murid -->
+                <div id="idea-wall" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-2xl bg-amber-100/90 border border-amber-300 shadow-sm">
+                        <p class="text-xs font-bold text-amber-900">👧 Siti Sarah (4 Cemerlang)</p>
+                        <p class="text-xs sm:text-sm text-slate-800 mt-1">Menanam pokok hijau di halaman rumah supaya udara sentiasa segar dan kaya dengan oksigen!</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-100/90 border border-sky-300 shadow-sm">
+                        <p class="text-xs font-bold text-sky-900">👦 Adam Hakimi (4 Bestari)</p>
+                        <p class="text-xs sm:text-sm text-slate-800 mt-1">Memakai pelitup muka apabila berada di kawasan berjerebu atau berhabuk tebal.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-100/90 border border-emerald-300 shadow-sm">
+                        <p class="text-xs font-bold text-emerald-900">👧 Mei Ling (4 Pintar)</p>
+                        <p class="text-xs sm:text-sm text-slate-800 mt-1">Menjauhi asap rokok dan vape kerana bahan kimia di dalamnya boleh merosakkan peparu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODUL 4: KUIZ INTERAKTIF & PENTAKSIRAN BILIK DARJAH (PBD TP 1 - TP 6)  -->
+        <!-- ===================================================================== -->
+        <section id="view-kuiz" class="tab-view hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolum Kiri: Ruangan Kuiz Interaktif -->
+                <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">Pentaksiran Formatif (PBD)</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">🎯 Cabaran Minda AeroSains</h2>
+                            <p id="active-player-display" class="hidden text-xs font-bold text-sky-700 mt-1">
+                                🧑‍🎓 Peserta: <span id="player-name-label">-</span> (<span id="player-class-label">-</span>)
+                            </p>
+                        </div>
+                        <div id="quiz-counter-box" class="hidden text-right">
+                            <p class="text-xs text-slate-500">Soalan</p>
+                            <p class="font-display font-bold text-xl text-sky-600"><span id="q-current">1</span> / <span id="q-total">15</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 1: Skrin Daftar Nama Murid Sebelum Menjawab -->
+                    <div id="quiz-start-screen" class="space-y-5 py-2">
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200 flex items-center gap-3.5">
+                            <span class="text-3xl">🚀</span>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm sm:text-base">Sedia untuk Bersaing di Papan Pendahulu?</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Masukkan nama dan kelas kamu terlebih dahulu, kemudian pilih set soalan untuk memulakan cabaran!</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="startQuizWithPlayer(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh / Nama Panggilan *</label>
+                                    <input type="text" id="quiz-player-name" placeholder="Contoh: Muhammad Danish" required
+                                           class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-sky-500 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Kelas *</label>
+                                    <input type="text" id="quiz-player-class" placeholder="Contoh: 4 Bestari" required
+                                           class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-sky-500 bg-white">
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Kategori Soalan (Set 15 Soalan / 10 Mudah / 10 Sederhana / 5 KBAT / Semua 25) -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Set Cabaran Soalan:</label>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" onclick="setQuizCategory('set15')" id="cat-set15" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition">
+                                        🌟 Set 15 Soalan (Campuran)
+                                    </button>
+                                    <button type="button" onclick="setQuizCategory('mudah')" id="cat-mudah" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
+                                        🟢 Mudah (10)
+                                    </button>
+                                    <button type="button" onclick="setQuizCategory('sederhana')" id="cat-sederhana" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                                        🟡 Sederhana (10)
+                                    </button>
+                                    <button type="button" onclick="setQuizCategory('kbat')" id="cat-kbat" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition">
+                                        🔥 KBAT (5)
+                                    </button>
+                                    <button type="button" onclick="setQuizCategory('semua')" id="cat-semua" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition">
+                                        📚 Semua (25)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full btn-3d bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-bold py-3.5 px-6 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                                <span>🎮</span> Mula Cabaran Sekarang!
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Langkah 2: Kontena Soalan -->
+                    <div id="quiz-container" class="hidden space-y-5">
+                        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span id="q-tp-badge" class="text-[11px] font-bold text-sky-700 uppercase">Tahap Penguasaan 1</span>
+                                <span id="q-level-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Aras Mudah</span>
+                            </div>
+                            <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-800 mt-1">Memuatkan soalan...</h3>
+                        </div>
+
+                        <div id="q-options" class="grid grid-cols-1 gap-3">
+                            <!-- Pilihan jawapan dijana oleh JS -->
+                        </div>
+
+                        <div id="q-feedback" class="hidden p-4 rounded-2xl text-sm"></div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <button onclick="backToQuizSetup()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+                                ⬅️ Tukar Nama / Set Soalan
+                            </button>
+                            <button id="btn-next-q" onclick="nextQuestion()" class="hidden btn-3d bg-sky-600 hover:bg-sky-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm">
+                                Soalan Seterusnya ➡️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 3: Paparan Keputusan Akhir & Tahap Penguasaan PBD -->
+                    <div id="quiz-result" class="hidden text-center space-y-4 py-4">
+                        <div class="text-6xl">🏆</div>
+                        <h3 class="text-2xl font-bold text-slate-800">Tahniah, <span id="result-player-name" class="text-sky-600">Murid</span>!</h3>
+                        <p class="text-slate-600 text-sm">Skor kamu ialah <strong id="final-score" class="text-sky-600 text-lg">15 / 15</strong></p>
+                        <div id="tp-award-box" class="max-w-md mx-auto p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300">
+                            <p class="text-xs font-bold text-emerald-700 uppercase">Cadangan Tahap Penguasaan (PBD)</p>
+                            <p id="awarded-tp" class="font-display font-bold text-xl text-emerald-900 mt-1">Tahap Penguasaan 6 (TP6)</p>
+                            <p id="awarded-desc" class="text-xs text-emerald-800 mt-1">Cemerlang! Kamu menguasai proses pernafasan manusia secara menyeluruh.</p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 pt-2">
+                            <button onclick="restartQuiz()" class="btn-3d bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-3 rounded-2xl text-sm">
+                                🔄 Cuba Set Ini Lagi
+                            </button>
+                            <button onclick="backToQuizSetup()" class="btn-3d bg-slate-700 hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-2xl text-sm">
+                                👤 Peserta Baharu / Tukar Set
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolum Kanan: Papan Pendahulu (Leaderboard) Kelas -->
+                <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-amber-400 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Carta Juara Kelas</span>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1 flex items-center gap-1.5">
+                                <span>🏅</span> Papan Pendahulu
+                            </h3>
+                        </div>
+                        <button onclick="resetLeaderboard()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-600 transition" title="Set Semula Rekod">
+                            Reset
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-slate-500">
+                        Selesaikan cabaran minda untuk merekodkan markah kamu ke dalam carta kedudukan teratas!
+                    </p>
+
+                    <div id="leaderboard-list" class="space-y-2.5">
+                        <!-- Senarai pemenang dijana oleh JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Kotak Mesej Toast (Pengganti alert() mengikut piawaian UI) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-xs bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm flex items-center gap-2.5">
+        <span id="toast-icon">✨</span>
+        <span id="toast-msg">Mesej sistem</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. KEADAAN GLOBAL & PENGURUSAN BINTANG GAMIFIKASI
+        // =========================================================================
+        let starCount = 0;
+        let soundEnabled = true;
+        let exploredOrgans = new Set(['hidung']);
+        let autoBreathInterval = null;
+        let currentBreathPhase = 'inhale';
+
+        function addStars(points) {
+            starCount += points;
+            document.getElementById('star-count').textContent = starCount;
+        }
+
+        function showToast(msg, icon = '✨') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 2. SINTESIS AUDIO WEB (TANPA URL LUARAN)
+        // =========================================================================
+        let audioCtx = null;
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'inhale') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(420, now + 0.45);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'exhale') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.linearRampToValueAtTime(220, now + 0.45);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                }
+            } catch (e) {
+                // Abaikan jika pelayar menyekat audio automatik
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            showToast(soundEnabled ? 'Kesan bunyi dihidupkan' : 'Kesan bunyi dimatikan', soundEnabled ? '🔊' : '🔇');
+        }
+
+        // =========================================================================
+        // 3. NAVIGASI TAB MODUL
+        // =========================================================================
+        function switchTab(tabId) {
+            playTone('click');
+            document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+                if (btn.id === 'tab-rph') {
+                    btn.classList.add('bg-indigo-50', 'text-indigo-800');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-700');
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'bg-indigo-50', 'text-indigo-800');
+            activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+        }
+
+        // =========================================================================
+        // 4. MODUL 1: SIMULASI TARIK / HEMBUS NAFAS & INFO ORGAN
+        // =========================================================================
+        const organDetails = {
+            hidung: {
+                icon: '👃',
+                title: '1. Hidung',
+                desc: 'Pintu masuk utama udara ke dalam badan. Bulu halus dan lendir di dalam hidung berfungsi menapis habuk serta kotoran daripada udara yang disedut.'
+            },
+            trakea: {
+                icon: '🌬️',
+                title: '2. Trakea',
+                desc: 'Saluran udara berbentuk tiub yang menghubungkan hidung dengan peparu. Gegelang rawan memastikan saluran trakea sentiasa terbuka untuk laluan udara.'
+            },
+            peparu: {
+                icon: '🫁',
+                title: '3. Peparu',
+                desc: 'Organ utama pernafasan manusia tempat berlakunya pertukaran gas. Gas oksigen diserap masuk ke dalam darah, manakala gas karbon dioksida disingkirkan.'
+            }
+        };
+
+        function selectOrgan(organKey) {
+            playTone('click');
+            const info = organDetails[organKey];
+            if (!info) return;
+
+            document.getElementById('organ-icon').textContent = info.icon;
+            document.getElementById('organ-title').textContent = info.title;
+            document.getElementById('organ-desc').textContent = info.desc;
+
+            if (!exploredOrgans.has(organKey)) {
+                exploredOrgans.add(organKey);
+                addStars(5);
+                showToast(`Hebat! Kamu meneroka ${info.title} (+5 Bintang)`, '⭐');
+            }
+        }
+
+        function applyBreathPhase(phase) {
+            currentBreathPhase = phase;
+            const lungLeft = document.getElementById('lung-left');
+            const lungRight = document.getElementById('lung-right');
+            const ribCage = document.getElementById('rib-cage-group');
+            const diaphragm = document.getElementById('diaphragm-path');
+            const particles = document.getElementById('particles-container');
+            const statusBadge = document.getElementById('breath-status-badge');
+            const statusText = document.getElementById('breath-status-text');
+
+            if (phase === 'inhale') {
+                playTone('inhale');
+                lungLeft.classList.remove('lung-exhale');
+                lungLeft.classList.add('lung-inhale');
+                lungRight.classList.remove('lung-exhale');
+                lungRight.classList.add('lung-inhale');
+
+                ribCage.classList.remove('rib-exhale');
+                ribCage.classList.add('rib-inhale');
+
+                // Diafragma mendatar ke bawah semasa menarik nafas
+                diaphragm.setAttribute('d', 'M 112 375 Q 210 388 308 375');
+
+                statusBadge.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-2';
+                statusText.textContent = 'Mod: Menarik Nafas (Udara Masuk)';
+
+                document.getElementById('airway-text').textContent = 'Hidung ➡️ Trakea ➡️ Peparu';
+                document.getElementById('chest-text').innerHTML = 'Dada <strong>naik dan mengembang</strong> apabila udara memenuhi peparu.';
+                document.getElementById('gas-text').innerHTML = 'Udara disedut masuk mengandungi <strong>lebih banyak oksigen</strong> berbanding udara dihembus keluar.';
+
+                particles.innerHTML = `
+                    <circle r="5.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265'); animation-delay: 0s;"/>
+                    <circle r="5.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265'); animation-delay: 0.55s;"/>
+                    <circle r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265'); animation-delay: 1.1s;"/>
+                    <circle r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" class="particle-in" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265'); animation-delay: 1.65s;"/>
+                `;
+            } else {
+                playTone('exhale');
+                lungLeft.classList.remove('lung-inhale');
+                lungLeft.classList.add('lung-exhale');
+                lungRight.classList.remove('lung-inhale');
+                lungRight.classList.add('lung-exhale');
+
+                ribCage.classList.remove('rib-inhale');
+                ribCage.classList.add('rib-exhale');
+
+                // Diafragma melengkung ke atas semasa menghembus nafas
+                diaphragm.setAttribute('d', 'M 112 372 Q 210 342 308 372');
+
+                statusBadge.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-orange-100 text-orange-800 border border-orange-300 flex items-center gap-2';
+                statusText.textContent = 'Mod: Menghembus Nafas (Udara Keluar)';
+
+                document.getElementById('airway-text').textContent = 'Peparu ➡️ Trakea ➡️ Hidung';
+                document.getElementById('chest-text').innerHTML = 'Dada <strong>turun dan mengempis</strong> apabila udara keluar dari peparu.';
+                document.getElementById('gas-text').innerHTML = 'Udara dihembus keluar mengandungi <strong>lebih banyak karbon dioksida</strong> berbanding udara disedut masuk.';
+
+                particles.innerHTML = `
+                    <circle r="5.5" fill="#f97316" stroke="#ffffff" stroke-width="1.5" class="particle-out" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265'); animation-delay: 0s;"/>
+                    <circle r="5.5" fill="#f97316" stroke="#ffffff" stroke-width="1.5" class="particle-out" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265'); animation-delay: 0.55s;"/>
+                    <circle r="5.5" fill="#fb923c" stroke="#ffffff" stroke-width="1.5" class="particle-out" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 160 265'); animation-delay: 1.1s;"/>
+                    <circle r="5.5" fill="#fb923c" stroke="#ffffff" stroke-width="1.5" class="particle-out" style="offset-path: path('M 255 95 Q 210 95 210 135 L 210 215 Q 210 235 260 265'); animation-delay: 1.65s;"/>
+                `;
+            }
+        }
+
+        function setBreathingMode(mode) {
+            clearInterval(autoBreathInterval);
+            autoBreathInterval = null;
+
+            const btnInhale = document.getElementById('btn-inhale');
+            const btnExhale = document.getElementById('btn-exhale');
+            const btnAuto = document.getElementById('btn-auto');
+
+            [btnInhale, btnExhale, btnAuto].forEach(b => b.classList.remove('ring-4', 'ring-emerald-200', 'ring-orange-200', 'ring-sky-200'));
+
+            if (mode === 'inhale') {
+                btnInhale.classList.add('ring-4', 'ring-emerald-200');
+                applyBreathPhase('inhale');
+            } else if (mode === 'exhale') {
+                btnExhale.classList.add('ring-4', 'ring-orange-200');
+                applyBreathPhase('exhale');
+            } else if (mode === 'auto') {
+                btnAuto.classList.add('ring-4', 'ring-sky-200');
+                applyBreathPhase('inhale');
+                autoBreathInterval = setInterval(() => {
+                    applyBreathPhase(currentBreathPhase === 'inhale' ? 'exhale' : 'inhale');
+                }, 2200);
+            }
+        }
+
+        // =========================================================================
+        // 5. MODUL 2: MAKMAL KADAR PERNAFASAN
+        // =========================================================================
+        const activities = {
+            membaca: {
+                title: 'Membaca Buku (Keadaan Rehat)',
+                badge: 'Kadar Pernafasan: Rendah',
+                badgeClass: 'bg-sky-100 text-sky-800',
+                bpm: 18,
+                emoji: '📖',
+                pulseMs: 1650,
+                inference: 'Semasa membaca buku, badan kurang aktif dan memerlukan sedikit gas oksigen. Oleh itu, kadar pernafasan adalah rendah.'
+            },
+            berjalan: {
+                title: 'Berjalan Laju (Aktiviti Sederhana)',
+                badge: 'Kadar Pernafasan: Sederhana',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                bpm: 30,
+                emoji: '🚶‍♂️',
+                pulseMs: 1000,
+                inference: 'Semasa berjalan laju, otot badan bekerja lebih aktif dan memerlukan lebih banyak gas oksigen berbanding semasa berehat.'
+            },
+            berlari: {
+                title: 'Berlari Pecut (Aktiviti Cergas)',
+                badge: 'Kadar Pernafasan: Tinggi',
+                badgeClass: 'bg-rose-100 text-rose-800',
+                bpm: 48,
+                emoji: '🏃‍♂️',
+                pulseMs: 625,
+                inference: 'Semasa berlari pecut, badan sangat aktif dan memerlukan banyak tenaga serta gas oksigen. Dada bergerak naik dan turun dengan sangat cepat!'
+            }
+        };
+
+        let currentActivityKey = 'membaca';
+        let lungPulseTimer = null;
+        let lungExpanded = false;
+        let testInterval = null;
+
+        function startLungPulse(ms) {
+            clearInterval(lungPulseTimer);
+            const lungEl = document.getElementById('sim-lung-anim');
+            lungPulseTimer = setInterval(() => {
+                lungExpanded = !lungExpanded;
+                lungEl.style.transition = `transform ${ms / 2000}s ease-in-out`;
+                lungEl.style.transform = lungExpanded ? 'scale(1.25)' : 'scale(0.92)';
+            }, ms / 2);
+        }
+
+        function setActivity(key) {
+            playTone('click');
+            currentActivityKey = key;
+            const act = activities[key];
+
+            document.querySelectorAll('.act-btn').forEach(btn => {
+                btn.classList.remove('border-sky-500', 'bg-sky-50/70');
+                btn.classList.add('border-transparent');
+            });
+            const selectedBtn = document.getElementById(`act-${key}`);
+            selectedBtn.classList.remove('border-transparent');
+            selectedBtn.classList.add('border-sky-500', 'bg-sky-50/70');
+
+            const badge = document.getElementById('sim-badge');
+            badge.textContent = act.badge;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold ${act.badgeClass}`;
+
+            document.getElementById('sim-title').textContent = act.title;
+            document.getElementById('sim-bpm').textContent = act.bpm;
+            document.getElementById('sim-emoji').textContent = act.emoji;
+            document.getElementById('sim-inference').textContent = act.inference;
+
+            startLungPulse(act.pulseMs);
+        }
+
+        function startBreathingTimer() {
+            playTone('click');
+            clearInterval(testInterval);
+            const btn = document.getElementById('btn-timer');
+            const resBox = document.getElementById('timer-result');
+            const secEl = document.getElementById('timer-sec');
+            const breathEl = document.getElementById('timer-breaths');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+            resBox.classList.remove('hidden');
+
+            let secondsLeft = 10;
+            const targetBreaths10s = Math.round(activities[currentActivityKey].bpm / 6);
+            secEl.textContent = secondsLeft;
+            breathEl.textContent = 0;
+
+            testInterval = setInterval(() => {
+                secondsLeft--;
+                secEl.textContent = secondsLeft;
+                const elapsed = 10 - secondsLeft;
+                breathEl.textContent = Math.round((elapsed / 10) * targetBreaths10s);
+
+                if (secondsLeft <= 0) {
+                    clearInterval(testInterval);
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-60');
+                    playTone('success');
+                    addStars(5);
+                    showToast(`Ujian selesai! ${targetBreaths10s} nafas dalam 10s (≈ ${activities[currentActivityKey].bpm}/minit)`, '⏱️');
+                }
+            }, 1000);
+        }
+
+        // =========================================================================
+        // 6. MODUL 3: PENJAGAAN KESIHATAN PEPARU & DINDING IDEA WEB 2.0
+        // =========================================================================
+        const lungSituations = [
+            {
+                emoji: '🌳',
+                title: 'Berjoging di Taman Rekreasi',
+                desc: 'Udara segar yang kaya dengan oksigen daripada pokok hijau.',
+                type: 'baik',
+                reason: 'Pokok membebaskan oksigen bersih yang sangat baik untuk kesihatan peparu!'
+            },
+            {
+                emoji: '🚬',
+                title: 'Berhampiran dengan Perokok',
+                desc: 'Terhidu asap rokok yang mengandungi bahan kimia beracun.',
+                type: 'buruk',
+                reason: 'Asap rokok mengandungi tar dan nikotin yang boleh merosakkan tisu peparu.'
+            },
+            {
+                emoji: '🏭',
+                title: 'Kawasan Udara Tercemar / Jerebu',
+                desc: 'Asap kilang, pembakaran terbuka dan habuk tebal di udara.',
+                type: 'buruk',
+                reason: 'Zarah halus berbahaya boleh menyumbat dan mencederakan saluran pernafasan.'
+            },
+            {
+                emoji: '😷',
+                title: 'Memakai Pelitup Muka di Tempat Sesak',
+                desc: 'Melindungi hidung dan mulut daripada habuk serta kuman.',
+                type: 'baik',
+                reason: 'Pelitup muka menapis habuk dan mikroorganisma berbahaya sebelum masuk ke peparu.'
+            }
+        ];
+
+        function renderSituations() {
+            const grid = document.getElementById('situations-grid');
+            grid.innerHTML = '';
+            lungSituations.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-3xl p-4 flex flex-col justify-between space-y-3';
+                card.innerHTML = `
+                    <div>
+                        <div class="text-4xl mb-2">${item.emoji}</div>
+                        <h3 class="font-bold text-slate-800 text-sm">${item.title}</h3>
+                        <p class="text-xs text-slate-500 mt-1">${item.desc}</p>
+                    </div>
+                    <div id="sit-action-${idx}" class="space-y-2 pt-2">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="checkSituation(${idx}, 'baik')" class="py-2 px-2 rounded-xl text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 transition">👍 Kesan Baik</button>
+                            <button onclick="checkSituation(${idx}, 'buruk')" class="py-2 px-2 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 transition">👎 Kesan Buruk</button>
+                        </div>
+                        <p id="sit-msg-${idx}" class="hidden text-xs p-2.5 rounded-xl"></p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function checkSituation(idx, choice) {
+            const item = lungSituations[idx];
+            const msgEl = document.getElementById(`sit-msg-${idx}`);
+            msgEl.classList.remove('hidden');
+
+            if (choice === item.type) {
+                playTone('success');
+                addStars(3);
+                msgEl.className = 'text-xs p-2.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200';
+                msgEl.innerHTML = `<strong>✅ Tepat!</strong> ${item.reason}`;
+            } else {
+                playTone('error');
+                msgEl.className = 'text-xs p-2.5 rounded-xl bg-rose-50 text-rose-900 border border-rose-200';
+                msgEl.innerHTML = `<strong>❌ Cuba lagi!</strong> Fikirkan kesannya kepada kebersihan udara peparu.`;
+            }
+        }
+
+        function postStudentIdea(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name');
+            const ideaInput = document.getElementById('student-idea');
+            const wall = document.getElementById('idea-wall');
+
+            const colors = [
+                'bg-purple-100/90 border-purple-300 text-purple-900',
+                'bg-rose-100/90 border-rose-300 text-rose-900',
+                'bg-teal-100/90 border-teal-300 text-teal-900'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            const note = document.createElement('div');
+            note.className = `p-4 rounded-2xl border shadow-sm tab-view ${randomColor}`;
+            note.innerHTML = `
+                <p class="text-xs font-bold">🧑‍🎓 ${nameInput.value.trim()}</p>
+                <p class="text-xs sm:text-sm text-slate-800 mt-1">${ideaInput.value.trim()}</p>
+            `;
+            wall.prepend(note);
+
+            nameInput.value = '';
+            ideaInput.value = '';
+            playTone('success');
+            addStars(5);
+            showToast('Idea kreatif berjaya ditampal (+5 Bintang)!', '📌');
+        }
+
+        // =========================================================================
+        // 7. MODUL 4: KUIZ INTERAKTIF PBD (10 MUDAH, 10 SEDERHANA, 5 KBAT)
+        // =========================================================================
+        const allQuizQuestions = [
+            // --- 10 SOALAN MUDAH (TP1 & TP2) ---
+            {
+                level: 'mudah',
+                tp: 'TP1 • Mengenal Organ Pernafasan',
+                q: 'Apakah tiga organ utama yang terlibat dalam proses pernafasan manusia?',
+                options: [
+                    'Hidung, Trakea dan Peparu',
+                    'Mulut, Jantung dan Ginjal',
+                    'Hidung, Perut dan Kulit',
+                    'Trakea, Hati dan Usus'
+                ],
+                ans: 0,
+                exp: 'Tepat! Laluan udara pernafasan manusia melibatkan Hidung, Trakea dan Peparu.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP1 • Organ Pernafasan',
+                q: 'Organ manakah yang merupakan pintu masuk pertama udara ke dalam sistem pernafasan manusia?',
+                options: [
+                    'Peparu',
+                    'Hidung',
+                    'Trakea',
+                    'Diafragma'
+                ],
+                ans: 1,
+                exp: 'Betul! Udara disedut masuk bermula dari hidung sebelum melalui trakea ke peparu.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP1 • Organ Pernafasan',
+                q: 'Apakah nama saluran berbentuk tiub yang menghubungkan hidung dengan peparu?',
+                options: [
+                    'Esofagus',
+                    'Trakea',
+                    'Usus kecil',
+                    'Salur darah'
+                ],
+                ans: 1,
+                exp: 'Syabas! Trakea ialah saluran udara yang menghubungkan hidung dan peparu.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP1 • Organ Pernafasan',
+                q: 'Di manakah tempat berlakunya pertukaran gas oksigen dan karbon dioksida dalam badan manusia?',
+                options: [
+                    'Hidung',
+                    'Trakea',
+                    'Peparu',
+                    'Perut'
+                ],
+                ans: 2,
+                exp: 'Tepat! Peparu ialah organ utama tempat pertukaran gas berlaku.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP2 • Laluan Udara Masuk',
+                q: 'Pilih urutan laluan udara yang betul semasa manusia MENARIK nafas.',
+                options: [
+                    'Hidung ➡️ Trakea ➡️ Peparu',
+                    'Peparu ➡️ Trakea ➡️ Hidung',
+                    'Trakea ➡️ Hidung ➡️ Peparu',
+                    'Peparu ➡️ Hidung ➡️ Trakea'
+                ],
+                ans: 0,
+                exp: 'Betul! Semasa menarik nafas, udara masuk dari Hidung ➡️ Trakea ➡️ Peparu.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP2 • Laluan Udara Keluar',
+                q: 'Pilih urutan laluan udara yang betul semasa manusia MENGHEMBUS nafas.',
+                options: [
+                    'Hidung ➡️ Trakea ➡️ Peparu',
+                    'Peparu ➡️ Trakea ➡️ Hidung',
+                    'Trakea ➡️ Peparu ➡️ Hidung',
+                    'Peparu ➡️ Hidung ➡️ Trakea'
+                ],
+                ans: 1,
+                exp: 'Syabas! Semasa menghembus nafas, udara bergerak dari Peparu ➡️ Trakea ➡️ Hidung.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP3 • Pergerakan Dada',
+                q: 'Apakah yang berlaku kepada pergerakan dada semasa kita MENARIK nafas?',
+                options: [
+                    'Dada turun dan mengempis',
+                    'Dada tidak bergerak langsung',
+                    'Dada naik dan mengembang',
+                    'Dada mengecut ke dalam'
+                ],
+                ans: 2,
+                exp: 'Betul! Apabila udara disedut masuk, peparu dipenuhi udara menyebabkan dada naik dan mengembang.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP3 • Pergerakan Dada',
+                q: 'Apakah yang berlaku kepada pergerakan dada semasa kita MENGHEMBUS nafas?',
+                options: [
+                    'Dada naik dan mengembang',
+                    'Dada turun dan mengempis',
+                    'Dada membengkak ke atas',
+                    'Dada kekal mengembang'
+                ],
+                ans: 1,
+                exp: 'Tepat! Semasa menghembus nafas, udara keluar dari peparu menyebabkan dada turun dan mengempis.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP4 • Kandungan Gas',
+                q: 'Gas apakah yang paling diperlukan oleh manusia semasa menyedut udara masuk?',
+                options: [
+                    'Gas oksigen',
+                    'Gas karbon dioksida',
+                    'Gas nitrogen',
+                    'Asap kenderaan'
+                ],
+                ans: 0,
+                exp: 'Betul! Manusia memerlukan gas oksigen untuk terus hidup dan menghasilkan tenaga.'
+            },
+            {
+                level: 'mudah',
+                tp: 'TP6 • Amalan Kesihatan Peparu',
+                q: 'Antara tempat berikut, di manakah udara paling bersih dan baik untuk sistem pernafasan kita?',
+                options: [
+                    'Taman rekreasi yang penuh pokok hijau',
+                    'Kawasan pembakaran sampah terbuka',
+                    'Berhampiran dengan perokok',
+                    'Kawasan kilang yang mengeluarkan asap tebal'
+                ],
+                ans: 0,
+                exp: 'Syabas! Pokok hijau membebaskan gas oksigen yang menjadikan udara di taman rekreasi segar dan bersih.'
+            },
+
+            // --- 10 SOALAN SEDERHANA (TP3, TP4 & TP5) ---
+            {
+                level: 'sederhana',
+                tp: 'TP2 • Fungsi Struktur Hidung',
+                q: 'Apakah fungsi bulu halus dan lendir (mukus) yang terdapat di dalam rongga hidung kita?',
+                options: [
+                    'Menghasilkan gas karbon dioksida',
+                    'Menapis habuk dan kotoran daripada udara yang disedut',
+                    'Menukarkan oksigen menjadi air',
+                    'Menggerakkan dada naik dan turun'
+                ],
+                ans: 1,
+                exp: 'Tepat! Bulu halus dan lendir dalam hidung menapis habuk supaya udara yang masuk ke peparu lebih bersih.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP4 • Perbandingan Kandungan Gas',
+                q: 'Bagaimanakah perbandingan kandungan gas antara udara disedut masuk dengan udara dihembus keluar?',
+                options: [
+                    'Udara disedut masuk mengandungi lebih banyak karbon dioksida',
+                    'Udara dihembus keluar mengandungi lebih banyak oksigen',
+                    'Udara disedut masuk mengandungi lebih banyak oksigen berbanding udara dihembus keluar',
+                    'Tiada perbezaan kandungan gas antara kedua-duanya'
+                ],
+                ans: 2,
+                exp: 'Cemerlang! Udara disedut masuk kaya dengan oksigen, manakala udara dihembus keluar mengandungi lebih karbon dioksida.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP4 • Kandungan Gas Hembusan',
+                q: 'Udara yang dihembus keluar mengandungi lebih banyak gas _______ berbanding udara yang disedut masuk.',
+                options: [
+                    'oksigen',
+                    'karbon dioksida',
+                    'helium',
+                    'hidrogen'
+                ],
+                ans: 1,
+                exp: 'Betul! Udara hembusan mengandungi lebih banyak gas karbon dioksida hasil proses pernafasan.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP5 • Maksud Kadar Pernafasan',
+                q: 'Bagaimanakah cara kita mengukur kadar pernafasan seseorang dalam satu minit?',
+                options: [
+                    'Mengira bilangan degupan nadi di pergelangan tangan',
+                    'Mengira bilangan pergerakan dada naik dan turun dalam satu minit',
+                    'Mengukur suhu badan menggunakan termometer',
+                    'Mengira bilangan langkah kaki semasa berjalan'
+                ],
+                ans: 1,
+                exp: 'Tepat! Kadar pernafasan diperhatikan melalui bilangan pergerakan dada naik dan turun dalam tempoh satu minit.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP5 • Kadar Pernafasan Mengikut Aktiviti',
+                q: 'Susun aktiviti berikut mengikut kadar pernafasan daripada RENDAH kepada TINGGI.',
+                options: [
+                    'Berlari pecut ➡️ Berjalan laju ➡️ Membaca buku',
+                    'Membaca buku ➡️ Berjalan laju ➡️ Berlari pecut',
+                    'Berjalan laju ➡️ Membaca buku ➡️ Berlari pecut',
+                    'Membaca buku ➡️ Berlari pecut ➡️ Berjalan laju'
+                ],
+                ans: 1,
+                exp: 'Syabas! Semakin cergas aktiviti, semakin tinggi kadar pernafasan (Membaca buku ➡️ Berjalan laju ➡️ Berlari pecut).'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP5 • Hubungan Aktiviti & Pernafasan',
+                q: 'Antara aktiviti berikut, yang manakah menyebabkan kadar pernafasan paling RENDAH?',
+                options: [
+                    'Bermain bola sepak',
+                    'Mengayuh basikal mendaki bukit',
+                    'Tidur atau duduk berehat',
+                    'Melompat tali (skipping)'
+                ],
+                ans: 2,
+                exp: 'Betul! Semasa tidur atau duduk berehat, badan kurang aktif dan memerlukan sedikit oksigen.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP3 • Mekanisme Pernafasan',
+                q: 'Mengapakah dada kita mengembang apabila kita menarik nafas dengan dalam?',
+                options: [
+                    'Kerana udara masuk dan memenuhi ruang di dalam peparu',
+                    'Kerana peparu mengecut dan menolak tulang rusuk ke bawah',
+                    'Kerana trakea tertutup rapat',
+                    'Kerana gas karbon dioksida berkumpul di dalam perut'
+                ],
+                ans: 0,
+                exp: 'Tepat! Udara yang disedut memenuhi peparu menyebabkan peparu mengembang dan dada terangkat naik.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP6 • Situasi Kesan Buruk Pernafasan',
+                q: 'Mengapakah kita berasa sukar bernafas apabila berada di dalam bilik yang sempit dan sesak dengan ramai orang?',
+                options: [
+                    'Kandungan gas oksigen berkurang dan gas karbon dioksida meningkat',
+                    'Suhu bilik menjadi terlalu sejuk',
+                    'Trakea manusia berhenti berfungsi di tempat sesak',
+                    'Peparu menyerap terlalu banyak oksigen'
+                ],
+                ans: 0,
+                exp: 'Betul! Ramai orang menyedut oksigen dan menghembus karbon dioksida di ruang tertutup menyebabkan udara kurang oksigen.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP6 • Penjagaan Kesihatan Peparu',
+                q: 'Apakah tindakan terbaik yang perlu dilakukan apabila indeks pencemaran udara (jerebu) berada pada tahap tidak sihat?',
+                options: [
+                    'Bersenam di padang terbuka pada waktu tengah hari',
+                    'Memakai pelitup muka dan mengurangkan aktiviti luar',
+                    'Membuka semua tingkap rumah seluas-luasnya',
+                    'Membakar daun kering di halaman rumah'
+                ],
+                ans: 1,
+                exp: 'Syabas! Memakai pelitup muka membantu menapis zarah asap dan debu halus daripada masuk ke peparu.'
+            },
+            {
+                level: 'sederhana',
+                tp: 'TP6 • Tabiat Buruk',
+                q: 'Bagaimanakah tabiat merokok memberi kesan buruk kepada sistem pernafasan manusia?',
+                options: [
+                    'Menjadikan peparu lebih besar dan kuat',
+                    'Menyebabkan bahan beracun dan tar merosakkan tisu peparu',
+                    'Menambahkan kandungan oksigen dalam darah',
+                    'Membersihkan saluran trakea daripada habuk'
+                ],
+                ans: 1,
+                exp: 'Tepat! Asap rokok mengandungi tar dan bahan kimia berbahaya yang boleh menghitamkan serta merosakkan peparu.'
+            },
+
+            // --- 5 SOALAN KBAT (Menganalisis, Meramal, Membuat Inferens & Menilai) ---
+            {
+                level: 'kbat',
+                tp: 'KBAT (Menganalisis) • TP5',
+                q: 'Selepas berlari 100 meter di padang, kadar pernafasan Amir meningkat daripada 18 kepada 48 pergerakan dada seminit. Mengapakah keadaan ini berlaku?',
+                options: [
+                    'Badan Amir memerlukan lebih banyak gas oksigen untuk menghasilkan tenaga semasa berlari',
+                    'Peparu Amir menjadi semakin kecil selepas berlari pecut',
+                    'Amir ingin menyingkirkan semua gas oksigen dari badannya dengan cepat',
+                    'Suhu padang yang panas menyebabkan hidung menyedut karbon dioksida'
+                ],
+                ans: 0,
+                exp: 'Hebat! Aktiviti cergas memerlukan tenaga yang banyak, justeru kadar pernafasan meningkat untuk menyedut lebih banyak gas oksigen.'
+            },
+            {
+                level: 'kbat',
+                tp: 'KBAT (Membuat Inferens) • TP5',
+                q: 'Jadual penyiasatan menunjukkan kadar pernafasan Ali ialah 20 nafas/minit, Siti 32 nafas/minit, dan Raju 46 nafas/minit. Apakah inferens yang paling tepat tentang aktiviti mereka?',
+                options: [
+                    'Ali sedang berlari pecut manakala Raju sedang membaca buku',
+                    'Raju melakukan aktiviti paling cergas berbanding Ali dan Siti',
+                    'Siti mempunyai peparu yang rosak berbanding Ali',
+                    'Ali melakukan aktiviti yang memerlukan tenaga paling banyak'
+                ],
+                ans: 1,
+                exp: 'Tepat sekali! Kadar pernafasan Raju paling tinggi (46 nafas/minit), membuktikan Raju melakukan aktiviti paling cergas.'
+            },
+            {
+                level: 'kbat',
+                tp: 'KBAT (Meramal) • TP6',
+                q: 'Encik Ahmad sering menghisap rokok di ruang tamu rumah setiap hari bersama keluarganya. Ramalkan kesan jangka panjang terhadap kesihatan anaknya yang sering terhidu asap rokok tersebut.',
+                options: [
+                    'Anaknya menjadi perokok pasif dan berisiko tinggi menghidap penyakit peparu seperti asma',
+                    'Peparu anaknya menjadi imun dan kebal terhadap pencemaran udara',
+                    'Kadar pernafasan anaknya sentiasa rendah walaupun bersukan',
+                    'Tiada sebarang kesan kerana anaknya tidak menghisap rokok secara langsung'
+                ],
+                ans: 0,
+                exp: 'Analisis KBAT yang tepat! Perokok pasif yang menyedut asap rokok basi turut terdedah kepada kerosakan peparu dan masalah pernafasan.'
+            },
+            {
+                level: 'kbat',
+                tp: 'KBAT (Menganalisis) • TP4',
+                q: 'Jika saluran trakea seseorang tersumbat akibat tercekik makanan, apakah kesan serta-merta yang akan berlaku kepada proses pernafasannya?',
+                options: [
+                    'Udara tidak dapat sampai ke peparu dan pertukaran gas oksigen terhenti',
+                    'Udara akan masuk terus ke peparu melalui perut',
+                    'Peparu akan menghasilkan gas oksigennya sendiri',
+                    'Dada akan mengembang dengan lebih cepat tanpa udara'
+                ],
+                ans: 0,
+                exp: 'Betul! Trakea ialah satu-satunya laluan utama udara ke peparu; jika tersumbat, bekalan oksigen ke badan akan terputus.'
+            },
+            {
+                level: 'kbat',
+                tp: 'KBAT (Menilai & Mencipta) • TP6',
+                q: 'Sekolah kamu terletak berhampiran jalan raya utama yang sibuk dengan kenderaan berat. Cadangkan langkah paling berkesan untuk meningkatkan kualiti udara di kawasan sekolah.',
+                options: [
+                    'Menanam lebih banyak pokok hijau di sekeliling pagar sekolah sebagai penapis udara semula jadi',
+                    'Menutup semua ruang udara di setiap bilik darjah sepanjang hari',
+                    'Membakar sampah sarap sekolah pada waktu pagi sebelum murid tiba',
+                    'Melarang murid melakukan sebarang aktiviti pendidikan jasmani sepanjang tahun'
+                ],
+                ans: 0,
+                exp: 'Cadangan terbaik! Tumbuhan hijau menyerap karbon dioksida, memerangkap habuk, dan membebaskan oksigen untuk menyegarkan udara sekolah.'
+            }
+        ];
+
+        let activeQuizQuestions = [];
+        let currentQuizCategory = 'set15';
+        let currentQIndex = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
+        let playerName = '';
+        let playerClass = '';
+
+        // Data awal papan pendahulu (disimpan dalam localStorage supaya kekal semasa sesi kelas)
+        const defaultLeaderboard = [
+            { name: 'Nurul Aina', kelas: '4 Cemerlang', score: 15, total: 15, percent: 100, setLabel: 'Set 15' },
+            { name: 'Ahmad Rayyan', kelas: '4 Bestari', score: 14, total: 15, percent: 93, setLabel: 'Set 15' },
+            { name: 'Tan Wei Jie', kelas: '4 Pintar', score: 13, total: 15, percent: 87, setLabel: 'Set 15' }
+        ];
+
+        function getLeaderboard() {
+            try {
+                const saved = localStorage.getItem('aerosains_leaderboard');
+                return saved ? JSON.parse(saved) : [...defaultLeaderboard];
+            } catch (e) {
+                return [...defaultLeaderboard];
+            }
+        }
+
+        function saveToLeaderboard(name, kelas, score, total, setLabel) {
+            const percent = Math.round((score / total) * 100);
+            const board = getLeaderboard();
+            board.push({ name, kelas, score, total, percent, setLabel, timestamp: Date.now() });
+            // Susun mengikut peratus tertinggi, kemudian jumlah markah tertinggi
+            board.sort((a, b) => b.percent - a.percent || b.score - a.score);
+            const topBoard = board.slice(0, 8);
+            try {
+                localStorage.setItem('aerosains_leaderboard', JSON.stringify(topBoard));
+            } catch (e) {}
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const listEl = document.getElementById('leaderboard-list');
+            if (!listEl) return;
+            const board = getLeaderboard();
+            listEl.innerHTML = '';
+
+            board.forEach((entry, index) => {
+                let rankBadge = `<span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${index + 1}</span>`;
+                let cardBg = 'bg-white border-slate-200';
+
+                if (index === 0) {
+                    rankBadge = `<span class="w-7 h-7 rounded-full bg-amber-400 text-amber-950 font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">🥇</span>`;
+                    cardBg = 'bg-gradient-to-r from-amber-50 to-yellow-50 border-amber-300';
+                } else if (index === 1) {
+                    rankBadge = `<span class="w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-bold text-sm flex items-center justify-center shrink-0">🥈</span>`;
+                    cardBg = 'bg-slate-50 border-slate-300';
+                } else if (index === 2) {
+                    rankBadge = `<span class="w-7 h-7 rounded-full bg-orange-200 text-orange-900 font-bold text-sm flex items-center justify-center shrink-0">🥉</span>`;
+                    cardBg = 'bg-orange-50/60 border-orange-200';
+                }
+
+                const isCurrentUser = playerName && entry.name.toLowerCase() === playerName.toLowerCase();
+
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-2xl border ${cardBg} ${isCurrentUser ? 'ring-2 ring-sky-400' : ''} flex items-center justify-between gap-2`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        ${rankBadge}
+                        <div class="truncate">
+                            <p class="text-xs font-bold text-slate-800 truncate">${entry.name} ${isCurrentUser ? '⭐' : ''}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${entry.kelas} • ${entry.setLabel}</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="inline-block px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 font-display font-bold text-xs">
+                            ${entry.score}/${entry.total}
+                        </span>
+                        <p class="text-[10px] font-bold text-emerald-700 mt-0.5">${entry.percent}%</p>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function resetLeaderboard() {
+            try {
+                localStorage.removeItem('aerosains_leaderboard');
+            } catch (e) {}
+            renderLeaderboard();
+            showToast('Papan pendahulu telah ditetapkan semula!', '🏅');
+        }
+
+        function setQuizCategory(cat) {
+            playTone('click');
+            currentQuizCategory = cat;
+
+            // Kemas kini gaya butang kategori aktif
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+                if (btn.id === 'cat-set15') btn.classList.add('bg-sky-50', 'text-sky-800', 'border', 'border-sky-200');
+                if (btn.id === 'cat-mudah') btn.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+                if (btn.id === 'cat-sederhana') btn.classList.add('bg-amber-50', 'text-amber-800', 'border', 'border-amber-200');
+                if (btn.id === 'cat-kbat') btn.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
+                if (btn.id === 'cat-semua') btn.classList.add('bg-purple-50', 'text-purple-800', 'border', 'border-purple-200');
+            });
+
+            const activeBtn = document.getElementById(`cat-${cat}`);
+            activeBtn.className = 'cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition';
+
+            if (cat === 'mudah') {
+                activeQuizQuestions = allQuizQuestions.filter(q => q.level === 'mudah');
+            } else if (cat === 'sederhana') {
+                activeQuizQuestions = allQuizQuestions.filter(q => q.level === 'sederhana');
+            } else if (cat === 'kbat') {
+                activeQuizQuestions = allQuizQuestions.filter(q => q.level === 'kbat');
+            } else if (cat === 'semua') {
+                activeQuizQuestions = [...allQuizQuestions];
+            } else {
+                // Set 15 Soalan Campuran (5 Mudah + 5 Sederhana + 5 KBAT)
+                const mudah5 = allQuizQuestions.filter(q => q.level === 'mudah').slice(0, 5);
+                const sederhana5 = allQuizQuestions.filter(q => q.level === 'sederhana').slice(0, 5);
+                const kbat5 = allQuizQuestions.filter(q => q.level === 'kbat');
+                activeQuizQuestions = [...mudah5, ...sederhana5, ...kbat5];
+            }
+        }
+
+        function startQuizWithPlayer(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('quiz-player-name').value.trim();
+            const classVal = document.getElementById('quiz-player-class').value.trim();
+            if (!nameVal || !classVal) return;
+
+            playerName = nameVal;
+            playerClass = classVal;
+
+            document.getElementById('player-name-label').textContent = playerName;
+            document.getElementById('player-class-label').textContent = playerClass;
+            document.getElementById('active-player-display').classList.remove('hidden');
+            document.getElementById('quiz-counter-box').classList.remove('hidden');
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+
+            playTone('success');
+            showToast(`Selamat berjaya, ${playerName}!`, '🎯');
+            restartQuiz();
+        }
+
+        function backToQuizSetup() {
+            playTone('click');
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-counter-box').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const qObj = activeQuizQuestions[currentQIndex];
+            document.getElementById('q-current').textContent = currentQIndex + 1;
+            document.getElementById('q-total').textContent = activeQuizQuestions.length;
+            document.getElementById('q-tp-badge').textContent = qObj.tp;
+            document.getElementById('q-text').textContent = qObj.q;
+
+            // Lencana Aras Kesukaran
+            const levelBadge = document.getElementById('q-level-badge');
+            if (qObj.level === 'mudah') {
+                levelBadge.textContent = '🟢 Aras Mudah';
+                levelBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+            } else if (qObj.level === 'sederhana') {
+                levelBadge.textContent = '🟡 Aras Sederhana';
+                levelBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+            } else {
+                levelBadge.textContent = '🔥 Soalan KBAT';
+                levelBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
+            }
+
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('btn-next-q').classList.add('hidden');
+
+            const optContainer = document.getElementById('q-options');
+            optContainer.innerHTML = '';
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50 font-medium text-sm transition flex items-center gap-3';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => selectQuizAnswer(idx, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(selectedIdx, btnEl) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const qObj = activeQuizQuestions[currentQIndex];
+            const allBtns = document.querySelectorAll('.quiz-opt');
+            const feedback = document.getElementById('q-feedback');
+
+            allBtns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === qObj.ans) {
+                    b.classList.remove('border-slate-200', 'bg-white');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                }
+            });
+
+            if (selectedIdx === qObj.ans) {
+                quizScore++;
+                addStars(4);
+                playTone('success');
+                feedback.className = 'p-4 rounded-2xl text-sm bg-emerald-100 text-emerald-900 border border-emerald-300';
+                feedback.innerHTML = `<strong>🎉 Tahniah! Jawapan Tepat!</strong> ${qObj.exp}`;
+            } else {
+                btnEl.classList.remove('border-slate-200', 'bg-white');
+                btnEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                playTone('error');
+                feedback.className = 'p-4 rounded-2xl text-sm bg-rose-100 text-rose-900 border border-rose-300';
+                feedback.innerHTML = `<strong>💡 Kurang Tepat.</strong> ${qObj.exp}`;
+            }
+
+            feedback.classList.remove('hidden');
+            const nextBtn = document.getElementById('btn-next-q');
+            nextBtn.textContent = currentQIndex < activeQuizQuestions.length - 1 ? 'Soalan Seterusnya ➡️' : 'Lihat Keputusan PBD 🏆';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playTone('click');
+            currentQIndex++;
+            if (currentQIndex < activeQuizQuestions.length) {
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resBox = document.getElementById('quiz-result');
+            resBox.classList.remove('hidden');
+            const total = activeQuizQuestions.length;
+            const percent = (quizScore / total) * 100;
+            document.getElementById('result-player-name').textContent = playerName || 'Murid';
+            document.getElementById('final-score').textContent = `${quizScore} / ${total} (${Math.round(percent)}%)`;
+
+            const setLabels = {
+                set15: 'Set 15',
+                mudah: 'Mudah (10)',
+                sederhana: 'Sederhana (10)',
+                kbat: 'KBAT (5)',
+                semua: 'Semua (25)'
+            };
+
+            saveToLeaderboard(
+                playerName || 'Murid AeroSains',
+                playerClass || 'Tahun 4',
+                quizScore,
+                total,
+                setLabels[currentQuizCategory] || 'Set 15'
+            );
+
+            const tpEl = document.getElementById('awarded-tp');
+            const descEl = document.getElementById('awarded-desc');
+
+            if (percent >= 85) {
+                tpEl.textContent = 'Tahap Penguasaan 6 (TP6)';
+                descEl.textContent = 'Cemerlang! Kamu menguasai sepenuhnya organ, laluan udara, kandungan gas serta soalan KBAT penjagaan peparu.';
+            } else if (percent >= 60) {
+                tpEl.textContent = 'Tahap Penguasaan 4 (TP4)';
+                descEl.textContent = 'Bagus! Kamu memahami proses pernafasan dan perbezaan kandungan gas. Cuba lagi untuk capai TP6!';
+            } else {
+                tpEl.textContent = 'Tahap Penguasaan 2 (TP2)';
+                descEl.textContent = 'Usaha yang baik! Mari teroka semula Modul 1 dan Modul 2 untuk mengukuhkan kefahaman kamu.';
+            }
+            playTone('success');
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-counter-box').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // =========================================================================
+        // 8. FUNGSI SALIN RPH (MODUL 5)
+        // =========================================================================
+        function copyRPH() {
+            const text = document.getElementById('rph-content').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            playTone('success');
+            showToast('RPH berjaya disalin ke papan keratan!', '📋');
+        }
+
+        // =========================================================================
+        // INISIALISASI HALAMAN SEMASA MUAT TURUN
+        // =========================================================================
+        window.onload = function () {
+            startLungPulse(activities.membaca.pulseMs);
+            renderSituations();
+            setQuizCategory('set15');
+            renderLeaderboard();
+        };
+    </script>
+</body>
+</html>
