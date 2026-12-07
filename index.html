@@ -757,6 +757,100 @@
             </div>
         </section>
 
+        <!-- ===================================================================== -->
+        <!-- MODUL 5: SUDUT GURU, KERANGKA TEORI & RPH (UNTUK TUGASAN 2)           -->
+        <!-- ===================================================================== -->
+        <section id="view-rph" class="tab-view hidden space-y-6">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-indigo-600 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">Dokumentasi Akademik & Pedagogi</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800 mt-1">Kerangka Reka Bentuk & Rancangan Pengajaran Harian (RPH)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ringkasan teori pembelajaran, model pembangunan serta RPH lengkap untuk pelaksanaan dalam bilik darjah.</p>
+                </div>
+                <button onclick="copyRPH()" class="btn-3d bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                    <span>📋</span> Salin Teks RPH
+                </button>
+            </div>
+
+            <!-- Grid Teori & Model Reka Bentuk -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-card rounded-3xl p-5 space-y-2 border-t-4 border-t-sky-500">
+                    <h3 class="font-bold text-slate-800 text-sm">1. Teori Pembelajaran Multimedia Mayer & CLT</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                        <li><strong>Segmenting:</strong> Kandungan dipecahkan kepada 5 tab berstruktur agar tidak membebankan memori kerja (<em>Cognitive Load Theory</em>).</li>
+                        <li><strong>Spatial Contiguity:</strong> Label Hidung, Trakea & Peparu diletakkan bersebelahan struktur SVG.</li>
+                        <li><strong>Signaling & Modality:</strong> Menggunakan warna laluan gas (biru/oren), <em>hotspot</em> berkelip dan audio sintesis.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-2 border-t-4 border-t-emerald-500">
+                    <h3 class="font-bold text-slate-800 text-sm">2. Teori Pembelajaran & Lensa Teknologi</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                        <li><strong>Konstruktivisme & Inkuiri:</strong> Murid meneroka simulasi kadar pernafasan secara aktif dan membina pengitlakan sendiri.</li>
+                        <li><strong>SAMR (Redefinition) & TPACK:</strong> Simulasi dinamik pertukaran gas dan dinding kolaborasi Web 2.0 yang mustahil dilakukan dengan buku teks statik.</li>
+                        <li><strong>UDL (Universal Design for Learning):</strong> Menyokong visual, audio dan interaksi pelbagai aras.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-2 border-t-4 border-t-amber-500">
+                    <h3 class="font-bold text-slate-800 text-sm">3. Model Reka Bentuk Instruksional (ADDIE)</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                        <li><strong>Analysis:</strong> Analisis DSKP KSSR Sains Tahun 4 (SK 2.1) & keperluan visualisasi abstrak murid.</li>
+                        <li><strong>Design & Development:</strong> Papan cerita interaktif, grafik vektor SVG, simulasi JS & Papan Pendahulu kuiz.</li>
+                        <li><strong>Implementation & Evaluation:</strong> Pelaksanaan PdP 60 minit serta pentaksiran formatif PBD (TP1–TP6).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Jadual Rancangan Pengajaran Harian (RPH) -->
+            <div id="rph-content" class="glass-card rounded-3xl p-6 space-y-4 text-xs sm:text-sm">
+                <h3 class="text-base sm:text-lg font-bold text-indigo-900 border-b border-slate-200 pb-2">RANCANGAN PENGAJARAN HARIAN (RPH) SAINS TAHUN 4</h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <p><strong>Mata Pelajaran:</strong> Sains (Tahun 4)</p>
+                    <p><strong>Tema / Tajuk:</strong> Sains Hayat / 2.0 Manusia</p>
+                    <p><strong>Standard Kandungan:</strong> 2.1 Pernafasan Manusia</p>
+                    <p><strong>Tempoh Masa:</strong> 60 Minit (1 Jam)</p>
+                    <p class="sm:col-span-2"><strong>Standard Pembelajaran:</strong> 2.1.1, 2.1.2, 2.1.3, 2.1.4, 2.1.5 dan 2.1.6</p>
+                    <p class="sm:col-span-2"><strong>Objektif Pembelajaran:</strong> Pada akhir PdP, murid dapat: (1) melabel 3 organ pernafasan dengan tepat, (2) membandingkan laluan udara dan kandungan gas semasa menarik dan menghembus nafas, serta (3) merumuskan hubungan antara jenis aktiviti dengan kadar pernafasan melalui aplikasi <em>AeroSains</em>.</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-300 text-left text-xs">
+                        <thead class="bg-indigo-600 text-white">
+                            <tr>
+                                <th class="border border-slate-300 p-2.5 w-1/5">Fasa / Masa</th>
+                                <th class="border border-slate-300 p-2.5 w-3/5">Aktiviti Pengajaran & Pembelajaran (PdP)</th>
+                                <th class="border border-slate-300 p-2.5 w-1/5">Catatan / EMK / KBAT</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="border border-slate-300 p-2.5 font-bold bg-slate-50">Set Induksi<br>(5 Minit)</td>
+                                <td class="border border-slate-300 p-2.5">Guru meminta murid meletakkan tapak tangan di dada dan menarik nafas dalam-dalam. Guru bersoal jawab tentang perubahan pergerakan dada yang dirasai.</td>
+                                <td class="border border-slate-300 p-2.5">KPS: Memerhati<br>Nilai: Mensyukuri nikmat Tuhan</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-2.5 font-bold bg-slate-50">Pencetusan & Penstrukturan Idea<br>(20 Minit)</td>
+                                <td class="border border-slate-300 p-2.5">Murid mengakses <strong>Modul 1 (AeroSains)</strong>. Murid mengklik setiap <em>hotspot</em> organ (Hidung, Trakea, Peparu) dan menguji mod <em>Tarik Nafas</em> serta <em>Hembus Nafas</em> untuk memerhati aliran zarah oksigen dan karbon dioksida.</td>
+                                <td class="border border-slate-300 p-2.5">TMK & Visualisasi<br>Prinsip Mayer: Modality & Signaling</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-2.5 font-bold bg-slate-50">Aplikasi Idea<br>(20 Minit)</td>
+                                <td class="border border-slate-300 p-2.5">1. Murid menjalankan simulasi <strong>Modul 2 (Makmal Kadar Pernafasan)</strong> bagi aktiviti membaca, berjalan dan berlari.<br>2. Dalam kumpulan, murid mengelas situasi penjagaan peparu dan menampal cadangan kreatif pada <strong>Dinding Idea Web 2.0 (Modul 3)</strong>.</td>
+                                <td class="border border-slate-300 p-2.5">KBAT: Menganalisis & Menjana Idea<br>PAK-21: Kolaborasi</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-2.5 font-bold bg-slate-50">Pentaksiran & Penutup<br>(15 Minit)</td>
+                                <td class="border border-slate-300 p-2.5">Murid menjawab kuiz interaktif pada <strong>Modul 4 (Cabaran Minda PBD)</strong> untuk merekodkan markah pada Papan Pendahulu dan mengenal pasti Tahap Penguasaan (TP1–TP6). Guru merumuskan isi pelajaran.</td>
+                                <td class="border border-slate-300 p-2.5">PBD Formatif (TP1–TP6)<br>Gamifikasi Bintang & Leaderboard</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Kotak Mesej Toast (Pengganti alert() mengikut piawaian UI) -->
